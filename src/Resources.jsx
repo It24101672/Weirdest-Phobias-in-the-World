@@ -2,6 +2,10 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 
 function Resources() {
+  const assignmentPdfId = '1ZDv-ZkPWwMvHQDdsBiW49gaOis1EeFIm';
+  const assignmentPdfUrl = `https://drive.google.com/file/d/${assignmentPdfId}/view?usp=sharing`;
+  const assignmentPdfEmbedUrl = `https://drive.google.com/file/d/${assignmentPdfId}/preview`;
+
   return (
     <main className="resources-page">
       <section className="section-block resources-hero">
@@ -12,6 +16,27 @@ function Resources() {
         <p>
           This page brings together trusted research, practical support options, and a contact guide for anyone affected by phobias.
         </p>
+      </section>
+
+      <section className="section-block">
+        <div className="section-heading">
+          <p className="eyebrow">Assignment PDF</p>
+          <h2>View your uploaded assignment</h2>
+        </div>
+        <p>
+          Your assignment PDF is embedded here using the Google Drive preview link. If the file does not appear, make sure sharing is set to “Anyone with the link”.
+        </p>
+        <div className="pdf-actions">
+          <a href={assignmentPdfUrl} target="_blank" rel="noreferrer" className="btn btn-primary">Open PDF in Google Drive</a>
+        </div>
+        <div className="pdf-viewer-card">
+          <iframe
+            title="Assignment PDF"
+            src={assignmentPdfEmbedUrl}
+            className="pdf-frame"
+            allow="autoplay"
+          />
+        </div>
       </section>
 
       <section className="section-block">
