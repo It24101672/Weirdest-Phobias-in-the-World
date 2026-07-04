@@ -431,39 +431,38 @@ function Home() {
           <div className="team-members-grid">
             <div className="team-member-card">
               <strong>Sasindu Denuwan</strong>
-              <span>Introduction</span>
             </div>
             <div className="team-member-card">
               <strong>Kaveesha Adithya</strong>
-              <span>Arachibutyrophobia</span>
+              
             </div>
             <div className="team-member-card">
               <strong>Tanashi Nawodya</strong>
-              <span>Coulrophobia</span>
+              
             </div>
             <div className="team-member-card">
               <strong>Lihini Chami</strong>
-              <span>Nomophobia</span>
+              
             </div>
             <div className="team-member-card">
               <strong>Vihangi Udara</strong>
-              <span>Hippopotomonstrosesquipedaliophobia</span>
+              
             </div>
             <div className="team-member-card">
               <strong>Hiruni Pubudika</strong>
-              <span>Acrophobia</span>
+              
             </div>
             <div className="team-member-card">
               <strong>Thirandi Tharumila</strong>
-              <span>Xanthophobia</span>
+              
             </div>
             <div className="team-member-card">
               <strong>Ashan Udara</strong>
-              <span>Ablutophobia</span>
+              
             </div>
             <div className="team-member-card">
               <strong>Vinuthi Mehansa</strong>
-              <span>Conclusion</span>
+              
             </div>
           </div>
         </section>
@@ -522,9 +521,6 @@ function Home() {
                 className="pam-note-thumb"
                 onClick={() => setSelectedImage(pamNoteImage)}
               />
-              <div>
-                <p>This image is included in the website and opens in a larger preview when clicked.</p>
-              </div>
             </div>
           </section>
         )}
