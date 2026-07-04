@@ -67,21 +67,6 @@ function Resources() {
 
       <section className="section-block">
         <div className="section-heading">
-          <p className="eyebrow">Contact</p>
-          <h2>Reach out for help</h2>
-        </div>
-        <div className="contact-card">
-          <p>If you or someone you know is struggling with a phobia, contact a local mental health professional or use an online therapy platform.</p>
-          <ul>
-            <li>Email: <a href="mailto:support@weirdestphobias.com">support@weirdestphobias.com</a></li>
-            <li>Help line: <strong>+1 (800) 555-0199</strong></li>
-            <li>Website: <a href="https://www.mentalhealth.org" target="_blank" rel="noreferrer">mentalhealth.org</a></li>
-          </ul>
-        </div>
-      </section>
-
-      <section className="section-block">
-        <div className="section-heading">
           <p className="eyebrow">Back to site</p>
           <h2>Continue exploring</h2>
         </div>
