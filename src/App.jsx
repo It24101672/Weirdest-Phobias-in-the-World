@@ -312,6 +312,7 @@ function FaqPage() {
 function Home() {
   const [selected, setSelected] = React.useState(null);
   const [selectedImage, setSelectedImage] = React.useState(null);
+  const [showBackToTop, setShowBackToTop] = React.useState(false);
   const pamNoteImage = getImageUrl('pam note');
 
   React.useEffect(() => {
@@ -321,8 +322,18 @@ function Home() {
         setSelectedImage(null);
       }
     }
+
+    function onScroll() {
+      setShowBackToTop(window.scrollY > 320);
+    }
+
     window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
+    window.addEventListener('scroll', onScroll);
+    onScroll();
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      window.removeEventListener('scroll', onScroll);
+    };
   }, []);
 
   return (
@@ -343,6 +354,16 @@ function Home() {
           </p>
         </div>
 
+        <div className="hero-card">
+          <span className="hero-card-badge">Research overview</span>
+          <h2>Psychology, neurology, and lived experience</h2>
+          <p>Each phobia is explored through symptoms, causes, and recovery pathways in a clear academic format.</p>
+          <div className="hero-visual" aria-hidden="true">
+            <span>🧠</span>
+            <span>📘</span>
+            <span>🩺</span>
+          </div>
+        </div>
       </header>
 
       <main>
@@ -377,19 +398,28 @@ function Home() {
             <p className="eyebrow">Research Highlights</p>
             <h2>What science says about weird phobias</h2>
           </div>
+          <div className="feature-grid">
+            <article className="citation-card">
+              <strong>Clinical recognition</strong>
+              <span>Phobias are recognized as anxiety-related conditions and can significantly affect daily functioning.</span>
+            </article>
+            <article className="citation-card">
+              <strong>Common symptom profile</strong>
+              <span>Symptoms often include panic, sweating, trembling, nausea, dizziness, and a strong urge to escape.</span>
+            </article>
+            <article className="citation-card">
+              <strong>Evidence-based treatment</strong>
+              <span>Exposure therapy, CBT, and supportive care are widely recommended for helping people manage fear.</span>
+            </article>
+          </div>
           <ul className="research-list">
-            <li><strong>Phobias are a recognized anxiety condition</strong> and can be very distressing even when the feared object seems unusual.</li>
-            <li><strong>Common symptoms</strong> include a racing heart, sweating, trembling, nausea, dizziness, and a strong urge to escape the trigger.</li>
-            <li><strong>They often begin in childhood or early adulthood</strong> after a frightening event, repeated exposure, or learned behavior from family and peers.</li>
-            <li>
-              <strong>Rodríguez-García et al. (2020)</strong>: systematic review covering objectives, methods, and study variables.
-              <a href="https://www.mdpi.com/618812" target="_blank" rel="noreferrer">Read more</a>
+            <li><strong>Rodríguez-García et al. (2020)</strong>: systematic review covering objectives, methods, and study variables.
+              <a href="https://www.mdpi.com/618812" target="_blank" rel="noreferrer"> Read more</a>
             </li>
-            <li>
-              <strong>Al-Mamun et al. (2025)</strong>: meta-analysis of 43 studies (n=36,656) with prevalence near 94% for nomophobia.
-              <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7013598/" target="_blank" rel="noreferrer">Read more</a>
+            <li><strong>Al-Mamun et al. (2025)</strong>: meta-analysis of 43 studies (n=36,656) with prevalence near 94% for nomophobia.
+              <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7013598/" target="_blank" rel="noreferrer"> Read more</a>
             </li>
-            <li><strong>Treatment is effective</strong>: exposure therapy, cognitive behavioral therapy, and support strategies can greatly reduce fear and avoidance.</li>
+            <li><strong>Evidence supports treatment</strong>: gradual exposure and cognitive behavioral approaches are effective in reducing avoidance.</li>
           </ul>
         </section>
 
@@ -663,6 +693,16 @@ function Home() {
         <p>ESOFT METRO CAMPUS | WEIRDEST PHOBIAS | GROUP 02</p>
       </footer>
 
+      {showBackToTop && (
+        <button
+          className="back-to-top"
+          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+          aria-label="Back to top"
+        >
+          ↑ Top
+        </button>
+      )}
+
       {selected && (
         <div className="modal" onClick={() => setSelected(null)}>
           <div
@@ -719,6 +759,13 @@ function App() {
   return (
     <BrowserRouter>
       <div className="page-shell">
+        <div className="institution-banner">
+          <div>
+            <strong>ESOFT Metro Campus</strong>
+            <span>Academic Assignment • Group 02</span>
+          </div>
+          <span>Psychology • Mental Health • Research-Based Learning</span>
+        </div>
         <nav className="topbar">
           <div className="brand">Weirdest Phobias</div>
           <div className="nav-links">
