@@ -275,6 +275,13 @@ function QuizPage() {
         <div className="quiz-result">
           <h3>Your score: {score} / {quizQuestions.length}</h3>
           <p>{score === quizQuestions.length ? 'Excellent work — you know your phobias well.' : 'Nice effort — keep exploring the site to learn more.'}</p>
+          {score === quizQuestions.length && (
+            <div className="badge-unlock">
+              <div className="badge-icon">🏆</div>
+              <h4>Phobia Master Badge Unlocked!</h4>
+              <p>You've mastered the research on this site.</p>
+            </div>
+          )}
         </div>
       )}
     </section>
@@ -304,6 +311,34 @@ function FaqPage() {
             {openIndex === index && <p className="faq-answer">{item.answer}</p>}
           </article>
         ))}
+      </div>
+    </section>
+  );
+}
+
+function RelaxationCorner() {
+  const [phase, setPhase] = React.useState('Inhale');
+
+  React.useEffect(() => {
+    const interval = setInterval(() => {
+      setPhase(prev => (prev === 'Inhale' ? 'Exhale' : 'Inhale'));
+    }, 4000);
+    return () => clearInterval(interval);
+  }, []);
+
+  return (
+    <section className="section-block breathing-section">
+      <div className="section-heading">
+        <p className="eyebrow">Relaxation Corner</p>
+        <h2>Mindful Breathing</h2>
+      </div>
+      <p className="hero-text">
+        Take a moment to manage anxiety. Follow the bubble to pace your breathing.
+      </p>
+      <div className="breathing-container">
+        <div className={`breathing-bubble ${phase.toLowerCase()}`}>
+          <span className="breathing-text">{phase}</span>
+        </div>
       </div>
     </section>
   );
@@ -687,6 +722,8 @@ function Home() {
             Phobias may seem unusual, but they are very real experiences that affect thoughts, feelings, and daily life. By learning about them with respect and curiosity, we can reduce stigma and support people who are trying to cope, recover, and feel safe again.
           </p>
         </section>
+
+        <RelaxationCorner />
       </main>
 
       <footer className="site-footer">
@@ -758,6 +795,11 @@ function Home() {
 function App() {
   const [loading, setLoading] = React.useState(true);
   const [showPopup, setShowPopup] = React.useState(false);
+  const [scrollProgress, setScrollProgress] = React.useState(0);
+  const [isDarkMode, setIsDarkMode] = React.useState(() => {
+    const saved = localStorage.getItem('dark-mode');
+    return saved === 'true' ? true : false;
+  });
 
   React.useEffect(() => {
     const timer = setTimeout(() => {
@@ -767,6 +809,27 @@ function App() {
     }, 3000);
     return () => clearTimeout(timer);
   }, []);
+
+  React.useEffect(() => {
+    const handleScroll = () => {
+      const totalScroll = document.documentElement.scrollHeight - window.innerHeight;
+      const currentScroll = window.scrollY;
+      if (totalScroll > 0) {
+        setScrollProgress((currentScroll / totalScroll) * 100);
+      }
+    };
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  React.useEffect(() => {
+    if (isDarkMode) {
+      document.body.classList.add('dark-mode');
+    } else {
+      document.body.classList.remove('dark-mode');
+    }
+    localStorage.setItem('dark-mode', isDarkMode);
+  }, [isDarkMode]);
 
   return (
     <BrowserRouter>
@@ -790,6 +853,10 @@ function App() {
           </div>
         </div>
       )}
+
+      <div className="scroll-progress-container">
+        <div className="scroll-progress-bar" style={{ width: `${scrollProgress}%` }}></div>
+      </div>
 
       {showPopup && getImageUrl('popup') && (
         <div className="image-modal" onClick={() => setShowPopup(false)}>
@@ -826,6 +893,13 @@ function App() {
             <NavLink to="/quiz" className={({ isActive }) => (isActive ? 'nav-link active' : 'nav-link')}>Quiz</NavLink>
             <NavLink to="/faq" className={({ isActive }) => (isActive ? 'nav-link active' : 'nav-link')}>FAQ</NavLink>
             <NavLink to="/resources" className={({ isActive }) => (isActive ? 'nav-link active' : 'nav-link')}>Resources</NavLink>
+            <button
+              className="theme-toggle"
+              onClick={() => setIsDarkMode(!isDarkMode)}
+              aria-label="Toggle dark mode"
+            >
+              {isDarkMode ? '☀️' : '🌙'}
+            </button>
           </div>
         </nav>
 
