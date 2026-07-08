@@ -35,7 +35,7 @@ const phobias = [
       'Arachibutyrophobia is an intense fear that peanut butter will stick to the roof of the mouth. Symptoms include avoidance of sticky foods, anxiety at mealtimes, and physiological reactions like sweating.',
     causes: 'Often linked to a traumatic choking incident or a strong gag reflex associated with sticky textures.',
     treatments: 'Gradual exposure therapy, sensory reconditioning, and therapist-guided breathing techniques.',
-    source: 'https://www.example.com/arachibutyrophobia',
+    source: 'https://www.verywellmind.com/arachibutyrophobia-2671777',
   },
   {
     title: 'Coulrophobia',
@@ -49,7 +49,7 @@ const phobias = [
       'Coulrophobia is the fear of clowns and exaggerated faces. It often stems from unsettling encounters or scary media depictions, and it can cause avoidance of parties and performances.',
     causes: 'Traumatic childhood experiences, disturbing images, or the unpredictability of masked expressions.',
     treatments: 'CBT, gradual exposure to friendly clown imagery, and relaxation exercises.',
-    source: 'https://www.apa.org/topics/anxiety',
+    source: 'https://my.clevelandclinic.org/health/diseases/21835-coulrophobia-fear-of-clowns',
   },
   {
     title: 'Xanthophobia',
@@ -690,7 +690,7 @@ function Home() {
       </main>
 
       <footer className="site-footer">
-        <p>ESOFT METRO CAMPUS | WEIRDEST PHOBIAS | GROUP 02</p>
+        <p>© Copyright 2026 | ESOFT METRO CAMPUS | WEIRDEST PHOBIAS | GROUP 02</p>
       </footer>
 
       {showBackToTop && (
@@ -756,9 +756,53 @@ function Home() {
 }
 
 function App() {
+  const [loading, setLoading] = React.useState(true);
+  const [showPopup, setShowPopup] = React.useState(false);
+
+  React.useEffect(() => {
+    const timer = setTimeout(() => {
+      setLoading(false);
+      // Show popup after preloader finishes
+      setTimeout(() => setShowPopup(true), 500);
+    }, 3000);
+    return () => clearTimeout(timer);
+  }, []);
+
   return (
     <BrowserRouter>
-      <div className="page-shell">
+      {loading && (
+        <div className="preloader">
+          <div className="preloader-content">
+            <div className="preloader-visual">
+              {getImageUrl('brain') && (
+                <img src={getImageUrl('brain')} alt="Brain" className="preloader-brain-img" />
+              )}
+              <svg viewBox="0 0 100 100" className="neural-overlay-svg">
+                <circle cx="50" cy="50" r="48" className="circle-orbit" />
+                <circle cx="50" cy="50" r="42" className="circle-orbit-inner" />
+              </svg>
+            </div>
+            <h1 className="preloader-title">Weirdest Phobias</h1>
+            <p className="preloader-subtitle">Analyzing Neural Pathways...</p>
+            <div className="loading-bar-container">
+              <div className="loading-bar"></div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {showPopup && getImageUrl('popup') && (
+        <div className="image-modal" onClick={() => setShowPopup(false)}>
+          <div className="image-modal-content" onClick={(e) => e.stopPropagation()}>
+            <button className="modal-close" onClick={() => setShowPopup(false)} aria-label="Close popup">
+              ×
+            </button>
+            <img src={getImageUrl('popup')} alt="Welcome Popup" className="image-modal-image" />
+          </div>
+        </div>
+      )}
+
+      <div className={`page-shell ${loading ? 'hidden' : ''}`}>
         <div className="institution-banner">
           <div>
             <strong>ESOFT Metro Campus</strong>
@@ -767,7 +811,12 @@ function App() {
           <span>Psychology • Mental Health • Research-Based Learning</span>
         </div>
         <nav className="topbar">
-          <div className="brand">Weirdest Phobias</div>
+          <div className="brand">
+            {getImageUrl('phobia logo') && (
+              <img src={getImageUrl('phobia logo')} alt="Logo" className="nav-logo" />
+            )}
+            Weirdest Phobias
+          </div>
           <div className="nav-links">
             <NavLink to="/" className={({ isActive }) => (isActive ? 'nav-link active' : 'nav-link')}>Home</NavLink>
             <a href="/#objectives">Objectives</a>
