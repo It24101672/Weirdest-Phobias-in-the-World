@@ -1314,7 +1314,8 @@ body.dark-mode .phobia-card,
 body.dark-mode .quiz-card,
 body.dark-mode .faq-card,
 body.dark-mode .team-member-card,
-body.dark-mode .citation-card {
+body.dark-mode .citation-card,
+body.dark-mode .stats article {
   background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
   border-color: rgba(255, 255, 255, 0.1);
   color: #f1f5f9;
@@ -1337,7 +1338,8 @@ body.dark-mode .faq-answer,
 body.dark-mode .feature-list li,
 body.dark-mode .research-list li,
 body.dark-mode .resource-list li,
-body.dark-mode .citation-card span {
+body.dark-mode .citation-card span,
+body.dark-mode .stats span {
   color: #cbd5e1;
 }
 
