@@ -972,6 +972,48 @@ h1 {
   text-transform: uppercase;
 }
 
+.group-photos-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.group-photo-container {
+  overflow: hidden;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.group-photo {
+  width: 100%;
+  height: auto;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.group1-img {
+  height: 400px;
+  object-fit: cover;
+}
+
+@media (max-width: 768px) {
+  .group1-img {
+    height: 300px;
+  }
+}
+
+.group-photo:hover {
+  transform: scale(1.03);
+}
+
+@media (max-width: 768px) {
+  .group-photos-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 .conclusion-section {
   margin-bottom: 1.5rem;
 }

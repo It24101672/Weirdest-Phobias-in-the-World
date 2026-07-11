@@ -478,6 +478,18 @@ function Home() {
             <p className="eyebrow">Team | Group 02</p>
             <h2>Who built this guide</h2>
           </div>
+          <div className="group-photos-grid">
+            {getImageUrl('group') && (
+              <div className="group-photo-container">
+                <img src={getImageUrl('group')} alt="Group Project Team" className="group-photo" />
+              </div>
+            )}
+            {getImageUrl('group1') && (
+              <div className="group-photo-container group1-container">
+                <img src={getImageUrl('group1')} alt="Group Project Collaboration" className="group-photo group1-img" />
+              </div>
+            )}
+          </div>
           <p>
             This site was created by a small team of storytellers, designers, and mental health advocates who wanted to explain unusual fears with empathy and evidence.
           </p>
